@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diale Technologies (PTY) LTD | Elevate Your Online Presence</title>
+    <!-- Tailwind CSS for modern layout structure -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#0b0f19',
+                        darkCard: '#151c2c',
+                        cyanAccent: '#00f3ff',
+                        cyanHover: '#00c8d4',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome for professional tech icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b0f19;
+        }
+        .page-section {
+            display: none;
+        }
+        .page-section.active {
+            display: block;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        button {
+            transition: transform 0.2s ease;
+        }
+        button:hover:not(.click-reset) {
+            transform: scale(1.05);
+        }
+        button.click-reset {
+            transform: scale(1);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            button {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+<body class="text-gray-200 min-h-screen flex flex-col justify-between">
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="border-b border-gray-800 bg-darkCard/80 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="navigateTo('home')">
+                <img src="assets/Diale__1_-removebg-preview.png" alt="Diale Technologies Logo" class="h-12 w-auto object-contain">
+                <span class="text-xl font-bold tracking-wider text-white hidden sm:block">DIALE <span class="text-cyanAccent text-xs font-normal block -mt-1">TECHNOLOGIES</span></span>
+            </div>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex space-x-8 text-sm font-medium">
+                <button onclick="navigateTo('home')" class="nav-link text-cyanAccent border-b-2 border-cyanAccent pb-1 transition-all duration-200" id="nav-home">Home</button>
+                <button onclick="navigateTo('about')" class="nav-link text-gray-400 hover:text-cyanAccent pb-1 transition-all duration-200" id="nav-about">About Us</button>
+                <button onclick="navigateTo('services')" class="nav-link text-gray-400 hover:text-cyanAccent pb-1 transition-all duration-200" id="nav-services">Services</button>
+                <button onclick="navigateTo('pricing')" class="nav-link text-gray-400 hover:text-cyanAccent pb-1 transition-all duration-200" id="nav-pricing">Pricing & Packages</button>
+                <button onclick="navigateTo('team')" class="nav-link text-gray-400 hover:text-cyanAccent pb-1 transition-all duration-200" id="nav-team">Team</button>
+                <button onclick="navigateTo('contact')" class="nav-link text-gray-400 hover:text-cyanAccent pb-1 transition-all duration-200" id="nav-contact">Contact Us</button>
+            </nav>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button onclick="toggleMobileMenu()" class="md:hidden text-gray-400 hover:text-white focus:outline-none">
+                <i class="fa-solid fa-bars text-2xl" id="menu-icon"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-darkCard border-b border-gray-800 px-4 pt-2 pb-4 space-y-3">
+            <button onclick="navigateTo('home')" class="block w-full text-left text-cyanAccent font-medium py-2" id="mob-home">Home</button>
+            <button onclick="navigateTo('about')" class="block w-full text-left text-gray-400 font-medium py-2" id="mob-about">About Us</button>
+            <button onclick="navigateTo('services')" class="block w-full text-left text-gray-400 font-medium py-2" id="mob-services">Services</button>
+            <button onclick="navigateTo('pricing')" class="nav-link text-gray-400 hover:text-cyanAccent pb-1 transition-all duration-200" id="nav-pricing">Pricing & Packages</button>
+            <button onclick="navigateTo('team')" class="block w-full text-left text-gray-400 font-medium py-2" id="mob-team">Team</button>
+            <button onclick="navigateTo('contact')" class="block w-full text-left text-gray-400 font-medium py-2" id="mob-contact">Contact Us</button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-grow">
+        
+        <!-- 1. HOME PAGE -->
+        <section id="page-home" class="page-section active max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <div class="inline-flex items-center space-x-2 bg-darkCard border border-cyanAccent/30 px-3 py-1 rounded-full text-xs text-cyanAccent font-medium uppercase tracking-wider">
+                        <i class="fa-solid fa-bolt"></i> <span>Next-Gen Tech Solutions</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight">
+                        Elevate Your <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-cyanAccent to-blue-500">Online Presence</span>
+                    </h1>
+                    <p class="text-gray-400 text-lg max-w-lg">
+                        At Diale Technologies (PTY) LTD, we engineer premium digital experiences. From custom web design to highly scalable web engineering and dedicated maintenance solutions.
+                    </p>
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <button onclick="navigateTo('services')" class="bg-cyanAccent hover:bg-cyanHover text-darkBg font-semibold px-6 py-3 rounded-lg shadow-lg shadow-cyanAccent/20 transition duration-300">
+                            Explore Services
+                        </button>
+                        <button onclick="navigateTo('contact')" class="border border-gray-700 hover:border-cyanAccent text-white px-6 py-3 rounded-lg transition duration-300">
+                            Get In Touch
+                        </button>
+                        
+                    </div>
+                </div>
+
+                
+                <!-- Interactive Central Image Showcase -->
+                <div class="flex justify-center items-center relative">
+                    <div class="absolute inset-0 bg-cyanAccent/10 rounded-full filter blur-3xl w-72 h-72 mx-auto"></div>
+                    <div class="relative bg-darkCard border border-gray-800 p-8 rounded-2xl shadow-2xl max-w-md w-full transition hover:scale-105 duration-500">
+                        <img src="assets/Diale__1_-removebg-preview.png" alt="Diale Technologies Showcase Logo" class="w-64 h-64 mx-auto object-contain animate-pulse">
+                        <div class="text-center mt-4">
+                            <h3 class="text-white font-bold tracking-widest text-lg">DIALE TECHNOLOGIES</h3>
+                            <p class="text-xs text-cyanAccent mt-1 uppercase tracking-widest">Elevate Your Online Presence</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+
+        <!-- 2. ABOUT US PAGE -->
+        <section id="page-about" class="page-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">About Us</h2>
+                <div class="h-1 w-16 bg-cyanAccent mx-auto mb-6"></div>
+                <p class="text-gray-400">Driven by technical precision, modern aesthetics, and cross-platform capability.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <h3 class="text-2xl font-semibold text-white">Who We Are</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        Diale Technologies (PTY) LTD is a premier, forward-thinking software and design firm dedicated to translating forward-looking visual concepts into highly functional web infrastructures. 
+                    </p>
+                    <p class="text-gray-400 leading-relaxed">
+                        We leverage cutting-edge frameworks, modern architectural design patterns, and robust technical methodologies to empower forward-thinking brands globally. Our ultimate goal is to optimize workflows, scale performance, and decisively elevate your online presence.
+                    </p>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-darkCard p-6 rounded-xl border border-gray-800 text-center">
+                        <div class="text-cyanAccent text-3xl font-bold mb-2">100%</div>
+                        <div class="text-xs uppercase text-gray-400 tracking-wider">Responsive Design</div>
+                    </div>
+                    <div class="bg-darkCard p-6 rounded-xl border border-gray-800 text-center">
+                        <div class="text-cyanAccent text-3xl font-bold mb-2">24/7</div>
+                        <div class="text-xs uppercase text-gray-400 tracking-wider">Uptime Infrastructure</div>
+                    </div>
+                    <div class="bg-darkCard p-6 rounded-xl border border-gray-800 text-center">
+                        <div class="text-cyanAccent text-3xl font-bold mb-2">Agile</div>
+                        <div class="text-xs uppercase text-gray-400 tracking-wider">Project Lifecycle</div>
+                    </div>
+                    <div class="bg-darkCard p-6 rounded-xl border border-gray-800 text-center">
+                        <div class="text-cyanAccent text-3xl font-bold mb-2">Secure</div>
+                        <div class="text-xs uppercase text-gray-400 tracking-wider">Data Architecture</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SERVICES PAGE -->
+        <section id="page-services" class="page-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Our Tech Ecosystem</h2>
+                <div class="h-1 w-16 bg-cyanAccent mx-auto mb-6"></div>
+                <p class="text-gray-400">Tailored development environments engineered for optimal scalability and flawless performance.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+               <!-- Service 1 -->
+                <div class="bg-darkCard border border-gray-800 hover:border-cyanAccent p-8 rounded-xl transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="text-cyanAccent text-3xl mb-5 group-hover:scale-110 transition duration-300">
+                            <i class="fa-solid fa-globe"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">New Website</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-4">Complete structural setup from raw blueprint architectures to premium live production deployment.</p>
+                        
+                        <div class="space-y-2 mb-4 pt-3 border-t border-gray-800/80">
+                            <div class="flex justify-between items-center text-xs">
+                                <span class="text-gray-400 font-medium">Basic (3–5 Pages):</span>
+                                <span class="text-cyanAccent font-bold">R3,500 – R6,500</span>
+                            </div>
+                            <div class="flex justify-between items-center text-xs">
+                                <span class="text-gray-400 font-medium">Complex (Multi-page):</span>
+                                <span class="text-cyanAccent font-bold">R7,500 – R12,000</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-darkCard border border-gray-800 hover:border-cyanAccent p-8 rounded-xl transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="text-cyanAccent text-3xl mb-5 group-hover:scale-110 transition duration-300">
+                            <i class="fa-solid fa-compass-drafting"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Web Design</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-4">User-centric UI/UX design featuring modern dark aesthetics, fluid interactions, and wireframing.</p>
+                        
+                        <div class="space-y-2 mb-4 pt-3 border-t border-gray-800/80">
+                            <div class="flex justify-between items-center text-xs">
+                                <span class="text-gray-400 font-medium">Basic Wireframes:</span>
+                                <span class="text-cyanAccent font-bold">R2,000 – R3,500</span>
+                            </div>
+                            <div class="flex justify-between items-center text-xs">
+                                <span class="text-gray-400 font-medium">Design System:</span>
+                                <span class="text-cyanAccent font-bold">R4,500 – R8,000</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-darkCard border border-gray-800 hover:border-cyanAccent p-8 rounded-xl transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="text-cyanAccent text-3xl mb-5 group-hover:scale-110 transition duration-300">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Web Development</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-4">Clean code implementations utilizing fast modern APIs, solid database layers, and reactive frameworks.</p>
+                        
+                        <div class="space-y-2 mb-4 pt-3 border-t border-gray-800/80">
+                            <div class="flex justify-between items-center text-xs">
+                                <span class="text-gray-400 font-medium">Frontend Build:</span>
+                                <span class="text-cyanAccent font-bold">R4,000 – R7,500</span>
+                            </div>
+                            <div class="flex justify-between items-center text-xs">
+                                <span class="text-gray-400 font-medium">Full-Stack / API:</span>
+                                <span class="text-cyanAccent font-bold">R8,000 – R18,000</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="bg-darkCard border border-gray-800 hover:border-cyanAccent p-8 rounded-xl transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="text-cyanAccent text-3xl mb-5 group-hover:scale-110 transition duration-300">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Web Maintenance</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-4">Continuous performance profiling, structural security patching, asset optimization, and backups.</p>
+                        
+                        <div class="space-y-2 mb-4 pt-3 border-t border-gray-800/80">
+                            <div class="flex justify-between items-center text-xs">
+                                <span class="text-gray-400 font-medium">Basic Retainer:</span>
+                                <span class="text-cyanAccent font-bold">R500 – R1,200 /mo</span>
+                            </div>
+                            <div class="flex justify-between items-center text-xs">
+                                <span class="text-gray-400 font-medium">Complex SLA:</span>
+                                <span class="text-cyanAccent font-bold">R1,500 – R3,500 /mo</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="bg-darkCard border border-gray-800 hover:border-cyanAccent p-8 rounded-xl transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="text-cyanAccent text-3xl mb-5 group-hover:scale-110 transition duration-300">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Software Development</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-4">Custom software solutions, application maintenance, and technical support for enterprise needs.</p>
+                        
+                        <div class="space-y-2 mb-4 pt-3 border-t border-gray-800/80">
+                            <div class="flex justify-between items-center text-xs">
+                                <span class="text-gray-400 font-medium">Basic Tool/Logic:</span>
+                                <span class="text-cyanAccent font-bold">R5,000 – R10,000</span>
+                            </div>
+                            <div class="flex justify-between items-center text-xs">
+                                <span class="text-gray-400 font-medium">Enterprise System:</span>
+                                <span class="text-cyanAccent font-bold">R12,000 – R25,000+</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="bg-darkCard border border-gray-800 hover:border-cyanAccent p-8 rounded-xl transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="text-cyanAccent text-3xl mb-5 group-hover:scale-110 transition duration-300">
+                            <i class="fa-solid fa-server"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Application Development</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-4">Full-stack application development, from concept to deployment, ensuring high-quality, scalable solutions.</p>
+                        
+                        <div class="space-y-2 mb-4 pt-3 border-t border-gray-800/80">
+                            <div class="flex justify-between items-center text-xs">
+                                <span class="text-gray-400 font-medium">MVP App:</span>
+                                <span class="text-cyanAccent font-bold">R8,000 – R14,000</span>
+                            </div>
+                            <div class="flex justify-between items-center text-xs">
+                                <span class="text-gray-400 font-medium">Multi-Platform Cloud:</span>
+                                <span class="text-cyanAccent font-bold">R15,000 – R30,000+</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 7 -->
+                <div class="bg-darkCard border border-gray-800 hover:border-cyanAccent p-8 rounded-xl transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="text-cyanAccent text-3xl mb-5 group-hover:scale-110 transition duration-300">
+                            <i class="fa-solid fa-film"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Video Editing</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-4">Professional video editing services for commercials, corporate videos, and creative projects.</p>
+                        
+                        <div class="space-y-2 mb-4 pt-3 border-t border-gray-800/80">
+                            <div class="flex justify-between items-center text-xs">
+                                <span class="text-gray-400 font-medium">Short Reel:</span>
+                                <span class="text-cyanAccent font-bold">R500 – R1,200</span>
+                            </div>
+                            <div class="flex justify-between items-center text-xs">
+                                <span class="text-gray-400 font-medium">Longform/VFX/Sound:</span>
+                                <span class="text-cyanAccent font-bold">R1,500 – R4,500</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 8 -->   
+                <div class="bg-darkCard border border-gray-800 hover:border-cyanAccent p-8 rounded-xl transition duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="text-cyanAccent text-3xl mb-5 group-hover:scale-110 transition duration-300">
+                            <i class="fa-solid fa-network-wired"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Networking</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-4">Professional networking services for building and maintaining business relationships and IT systems.</p>
+                        
+                        <div class="space-y-2 mb-4 pt-3 border-t border-gray-800/80">
+                            <div class="flex justify-between items-center text-xs">
+                                <span class="text-gray-400 font-medium">Hourly Support:</span>
+                                <span class="text-cyanAccent font-bold">R250 – R450 /hr</span>
+                            </div>
+                            <div class="flex justify-between items-center text-xs">
+                                <span class="text-gray-400 font-medium">Topology / VPN Setup:</span>
+                                <span class="text-cyanAccent font-bold">R3,500 – R8,500</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. PRICING & PACKAGES PAGE -->
+        <section id="page-pricing" class="page-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <div class="inline-flex items-center space-x-2 bg-darkCard border border-cyanAccent/30 px-3 py-1 rounded-full text-xs text-cyanAccent font-medium uppercase tracking-wider mb-3">
+                    <i class="fa-solid fa-tags"></i> <span>Transparent Pricing Packages</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Flexible Investment Tiers</h2>
+                <div class="h-1 w-16 bg-cyanAccent mx-auto mb-6"></div>
+                <p class="text-gray-400">Clear pricing modeled for startups, growing enterprises, and established platforms. Select a plan or build a custom configuration below.</p>
+            </div>
+
+            <!-- Standard Package Tiers -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
+                <!-- Tier 1: Starter Web -->
+                <div class="bg-darkCard border border-gray-800 hover:border-cyanAccent rounded-2xl p-8 flex flex-col justify-between transition duration-300 relative group">
+                    <div>
+                        <div class="text-xs uppercase font-bold text-gray-400 tracking-wider mb-2">Basic Tier</div>
+                        <h3 class="text-2xl font-bold text-white mb-2">Starter Package</h3>
+                        <p class="text-gray-400 text-sm mb-6">Ideal for landing pages, portfolio displays, or small business starter presence.</p>
+                        <div class="text-3xl font-extrabold text-cyanAccent mb-6">
+                            R1,500 - R3,500 <span class="text-sm font-normal text-gray-400">Estimated once-off investment</span>
+                        </div>
+                        
+                        <ul class="space-y-3 text-sm text-gray-300 border-t border-gray-800 pt-6 mb-8">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-cyanAccent text-xs"></i> 3 – 5 Responsive Web Pages</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-cyanAccent text-xs"></i> Modern Mobile & Desktop Layout</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-cyanAccent text-xs"></i> Contact Form Integration</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-cyanAccent text-xs"></i> Basic SEO Meta Setup</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-cyanAccent text-xs"></i> Fast Deployment Setup</li>
+                        </ul>
+                    </div>
+                    <button onclick="requestPackageQuote('Starter Package (R1,500 - R3,500)')" class="w-full bg-darkBg hover:bg-cyanAccent hover:text-darkBg text-cyanAccent border border-cyanAccent font-bold py-3 px-4 rounded-xl transition duration-300 flex items-center justify-center gap-2">
+                        <span>Select Starter Plan</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- Tier 2: Professional Web (Featured) -->
+                <div class="bg-darkCard border-2 border-cyanAccent rounded-2xl p-8 flex flex-col justify-between transition duration-300 relative shadow-xl shadow-cyanAccent/10 transform lg:-translate-y-2">
+                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-cyanAccent text-darkBg text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                        Most Popular
+                    </div>
+                    <div>
+                        <div class="text-xs uppercase font-bold text-cyanAccent tracking-wider mb-2">Complex Tier</div>
+                        <h3 class="text-2xl font-bold text-white mb-2">Business Standard</h3>
+                        <p class="text-gray-400 text-sm mb-6">Complete web solution with backend logic, CMS integration, and dynamic routing.</p>
+                        <div class="text-3xl font-extrabold text-cyanAccent mb-6">
+                            R4,500 - R7,500 <span class="text-sm font-normal text-gray-400">Estimated once-off investment</span>
+                        </div>
+                        
+                        <ul class="space-y-3 text-sm text-gray-300 border-t border-gray-800 pt-6 mb-8">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-cyanAccent text-xs"></i> Multi-page Dynamic Web Application</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-cyanAccent text-xs"></i> Full UI/UX Design System</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-cyanAccent text-xs"></i> REST API & Database Integration</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-cyanAccent text-xs"></i> Security & Performance Optimization</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-cyanAccent text-xs"></i> 30-Day Post-Launch Support</li>
+                        </ul>
+                    </div>
+                    <button onclick="requestPackageQuote('Business Standard (R4,500 - R7,500)')" class="w-full bg-cyanAccent hover:bg-cyanHover text-darkBg font-bold py-3 px-4 rounded-xl shadow-lg shadow-cyanAccent/20 transition duration-300 flex items-center justify-center gap-2">
+                        <span>Get Started Now</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- Tier 3: Enterprise Platform -->
+                <div class="bg-darkCard border border-gray-800 hover:border-cyanAccent rounded-2xl p-8 flex flex-col justify-between transition duration-300 relative group">
+                    <div>
+                        <div class="text-xs uppercase font-bold text-gray-400 tracking-wider mb-2">Custom Software</div>
+                        <h3 class="text-2xl font-bold text-white mb-2">Enterprise & Custom</h3>
+                        <p class="text-gray-400 text-sm mb-6">Full application development, scalable cloud architecture, and tailored modules.</p>
+                        <div class="text-3xl font-extrabold text-cyanAccent mb-6">
+                            R8,000 - R20,000+ <span class="text-sm font-normal text-gray-400">Estimated once-off investment</span>
+                        </div>
+                        
+                        <ul class="space-y-3 text-sm text-gray-300 border-t border-gray-800 pt-6 mb-8">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-cyanAccent text-xs"></i> Full-Stack App or Enterprise Software</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-cyanAccent text-xs"></i> Custom Backend API & Infrastructure</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-cyanAccent text-xs"></i> Cross-Platform UI Component System</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-cyanAccent text-xs"></i> Dedicated SLAs & Maintenance Plan</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-cyanAccent text-xs"></i> Complete Source Ownership</li>
+                        </ul>
+                    </div>
+                    <button onclick="requestPackageQuote('Enterprise & Custom (R8,000 - R20,000+)')" class="w-full bg-darkBg hover:bg-cyanAccent hover:text-darkBg text-cyanAccent border border-cyanAccent font-bold py-3 px-4 rounded-xl transition duration-300 flex items-center justify-center gap-2">
+                        <span>Request Custom Proposal</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Interactive Project Cost Estimator -->
+            <div class="bg-darkCard border border-cyanAccent/40 p-8 rounded-2xl max-w-4xl mx-auto shadow-2xl">
+                <div class="text-center mb-8">
+                    <h3 class="text-2xl font-bold text-white mb-2"><i class="fa-solid fa-calculator text-cyanAccent mr-2"></i>Interactive Project Estimator</h3>
+                    <p class="text-gray-400 text-sm">Select required service modules to compute an instant estimated baseline.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                    <label class="flex items-center justify-between p-4 bg-darkBg border border-gray-800 rounded-xl cursor-pointer hover:border-cyanAccent transition">
+                        <div class="flex items-center space-x-3">
+                            <input type="checkbox" class="estimator-item h-5 w-5 text-cyanAccent rounded border-gray-700 focus:ring-cyanAccent" value="3500" data-label="3-5 Page Website Build" onchange="calculateEstimate()">
+                            <div>
+                                <span class="text-sm font-semibold text-white block">3–5 Page Website Build</span>
+                                <span class="text-xs text-gray-400">Basic setup & layout</span>
+                            </div>
+                        </div>
+                        <span class="text-sm font-bold text-cyanAccent">+R3,500</span>
+                    </label>
+
+                    <label class="flex items-center justify-between p-4 bg-darkBg border border-gray-800 rounded-xl cursor-pointer hover:border-cyanAccent transition">
+                        <div class="flex items-center space-x-3">
+                            <input type="checkbox" class="estimator-item h-5 w-5 text-cyanAccent rounded border-gray-700 focus:ring-cyanAccent" value="2500" data-label="Custom UI/UX Wireframing" onchange="calculateEstimate()">
+                            <div>
+                                <span class="text-sm font-semibold text-white block">Custom UI/UX Design System</span>
+                                <span class="text-xs text-gray-400">Figma prototypes & graphics</span>
+                            </div>
+                        </div>
+                        <span class="text-sm font-bold text-cyanAccent">+R2,500</span>
+                    </label>
+
+                    <label class="flex items-center justify-between p-4 bg-darkBg border border-gray-800 rounded-xl cursor-pointer hover:border-cyanAccent transition">
+                        <div class="flex items-center space-x-3">
+                            <input type="checkbox" class="estimator-item h-5 w-5 text-cyanAccent rounded border-gray-700 focus:ring-cyanAccent" value="4500" data-label="Custom API & Database Backend" onchange="calculateEstimate()">
+                            <div>
+                                <span class="text-sm font-semibold text-white block">API & Database Integration</span>
+                                <span class="text-xs text-gray-400">Dynamic backend features</span>
+                            </div>
+                        </div>
+                        <span class="text-sm font-bold text-cyanAccent">+R4,500</span>
+                    </label>
+
+                    <label class="flex items-center justify-between p-4 bg-darkBg border border-gray-800 rounded-xl cursor-pointer hover:border-cyanAccent transition">
+                        <div class="flex items-center space-x-3">
+                            <input type="checkbox" class="estimator-item h-5 w-5 text-cyanAccent rounded border-gray-700 focus:ring-cyanAccent" value="1000" data-label="Monthly Web Maintenance" data-billing="monthly" onchange="calculateEstimate()">
+                            <div>
+                                <span class="text-sm font-semibold text-white block">Monthly Security Retainer</span>
+                                <span class="text-xs text-gray-400">Backups & updates</span>
+                            </div>
+                        </div>
+                        <span class="text-sm font-bold text-cyanAccent">+R1,000 /mo</span>
+                    </label>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center justify-between border-t border-gray-800 pt-6 gap-4">
+                    <div>
+                        <span class="text-xs text-gray-400 uppercase tracking-wider block">Estimated Investment</span>
+                        <span id="estimated-total" class="text-2xl font-extrabold text-cyanAccent" aria-live="polite">Once-off: R0</span>
+                        <span id="estimated-monthly" class="block text-sm font-semibold text-cyanAccent" aria-live="polite"></span>
+                    </div>
+                    <button onclick="submitCalculatedEstimate()" class="w-full sm:w-auto bg-cyanAccent hover:bg-cyanHover text-darkBg font-bold px-6 py-3 rounded-xl shadow-lg shadow-cyanAccent/20 transition duration-300">
+                        Transmit Estimate to Contact
+                    </button>
+                </div>
+            </div>
+        </section>
+        
+
+       <!-- TEAM SECTION -->
+<section id="page-team" class="page-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+    
+    <!-- Section Header -->
+    <div class="text-center max-w-3xl mx-auto mb-16">
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-4">
+            The Innovation Team
+        </h2>
+        <div class="h-1 w-16 bg-cyanAccent mx-auto mb-6 rounded-full"></div>
+        <p class="text-base sm:text-lg text-gray-400">
+            Technical specialists dedicated to implementing premium design and code standards.
+        </p>
+    </div>
+
+    <!-- Team Cards Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        
+        <!-- Team Member 1: Angela Diale -->
+        <a href="#team-member-angela" onclick="navigateTo('team-member-angela'); return false;" aria-label="View Angela Diale's role" class="block h-full rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanAccent">
+        <div class="bg-darkCard/80 backdrop-blur-sm border border-gray-800 rounded-2xl p-8 text-center shadow-lg hover:border-cyanAccent hover:shadow-cyanAccent/10 transition-all duration-300 flex flex-col items-center group h-full">
+            <div class="relative w-28 h-28 mb-6">
+                <div class="absolute -inset-0.5 bg-gradient-to-tr from-cyanAccent to-blue-600 rounded-full blur opacity-50 group-hover:opacity-100 transition duration-300"></div>
+                <img 
+                    src="assets/Angela.jpeg" 
+                    alt="Angela Diale - CEO & Web Developer" 
+                    class="relative w-full h-full rounded-full object-cover border-2 border-darkBg shadow-md"
+                />
+            </div>
+            <h3 class="text-xl font-bold text-white mb-1">Angela Diale</h3>
+            <p class="text-xs text-cyanAccent font-semibold uppercase tracking-widest mb-4">
+                CEO & Founder • Web Developer
+            </p>
+            <p class="text-sm text-gray-400 leading-relaxed">
+                Every great digital product requires two things: a strong strategic vision and exceptional engineering. As the CEO and Web Developer of Diale Technologies, Angela brings both to the table.
+            </p>
+        </div>
+        <span class="sr-only">Open role details</span></a>
+
+        <!-- Team Member 2: Dikonketso Selowa -->
+        <a href="#team-member-dikonketso" onclick="navigateTo('team-member-dikonketso'); return false;" aria-label="View Dikonketso Selowa's role" class="block h-full rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanAccent">
+        <div class="bg-darkCard/80 backdrop-blur-sm border border-gray-800 rounded-2xl p-8 text-center shadow-lg hover:border-cyanAccent hover:shadow-cyanAccent/10 transition-all duration-300 flex flex-col items-center group h-full">
+            <div class="relative w-28 h-28 mb-6">
+                <div class="absolute -inset-0.5 bg-gradient-to-tr from-cyanAccent to-blue-600 rounded-full blur opacity-50 group-hover:opacity-100 transition duration-300"></div>
+                <img 
+                    src="assets/Tshepang.jpeg" 
+                    alt="Dikonketso Selowa - Office Coordinator" 
+                    class="relative w-full h-full rounded-full object-cover border-2 border-darkBg shadow-md"
+                />
+            </div>
+            <h3 class="text-xl font-bold text-white mb-1">Dikonketso Selowa</h3>
+            <p class="text-xs text-cyanAccent font-semibold uppercase tracking-widest mb-4">
+                Office Coordinator
+            </p>
+            <p class="text-sm text-gray-400 leading-relaxed">
+                Serving as the central point of contact for internal and external operations, Dikonketso ensures seamless workflows, manages client communications, and keeps team deliverables on track.
+            </p>
+        </div>
+        <span class="sr-only">Open role details</span></a>
+
+        <!-- Team Member 3: Pholoso Kekana -->
+        <a href="#team-member-pholoso" onclick="navigateTo('team-member-pholoso'); return false;" aria-label="View Pholoso Kekana's role" class="block h-full rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanAccent">
+        <div class="bg-darkCard/80 backdrop-blur-sm border border-gray-800 rounded-2xl p-8 text-center shadow-lg hover:border-cyanAccent hover:shadow-cyanAccent/10 transition-all duration-300 flex flex-col items-center group h-full">
+            <div class="relative w-28 h-28 mb-6">
+                <div class="absolute -inset-0.5 bg-gradient-to-tr from-cyanAccent to-blue-600 rounded-full blur opacity-50 group-hover:opacity-100 transition duration-300"></div>
+                <img 
+                    src="assets/Pholoso.jpeg" 
+                    alt="Pholoso Kekana - Project Manager" 
+                    class="relative w-full h-full rounded-full object-cover border-2 border-darkBg shadow-md"
+                />
+            </div>
+            <h3 class="text-xl font-bold text-white mb-1">Pholoso Kekana</h3>
+            <p class="text-xs text-cyanAccent font-semibold uppercase tracking-widest mb-4">
+                Project Manager
+            </p>
+            <p class="text-sm text-gray-400 leading-relaxed">
+                Operating at the intersection of client vision and technical execution, Pholoso manages web development, client portals, and digital initiatives from initial scope through final deployment.
+            </p>
+        </div>
+        <span class="sr-only">Open role details</span></a>
+
+        <!-- Team Member 4: Lerato Tsotetsi -->
+        <a href="#team-member-lerato" onclick="navigateTo('team-member-lerato'); return false;" aria-label="View Lerato Tsotetsi's role" class="block h-full rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanAccent">
+        <div class="bg-darkCard/80 backdrop-blur-sm border border-gray-800 rounded-2xl p-8 text-center shadow-lg hover:border-cyanAccent hover:shadow-cyanAccent/10 transition-all duration-300 flex flex-col items-center group h-full">
+            <div class="relative w-28 h-28 mb-6">
+                <div class="absolute -inset-0.5 bg-gradient-to-tr from-cyanAccent to-blue-600 rounded-full blur opacity-50 group-hover:opacity-100 transition duration-300"></div>
+                <img 
+                    src="assets/Lerato.jpeg" 
+                    alt="Lerato Tsotetsi - Web Designer/Developer" 
+                    class="relative w-full h-full rounded-full object-cover border-2 border-darkBg shadow-md"
+                />
+            </div>
+            <h3 class="text-xl font-bold text-white mb-1">Lerato Tsotetsi</h3>
+            <p class="text-xs text-cyanAccent font-semibold uppercase tracking-widest mb-4">
+                Web Designer / Developer
+            </p>
+            <p class="text-sm text-gray-400 leading-relaxed">
+                The creative mind behind our visually rich web experiences. With a focus on intuitive UI/UX design, Lerato bridges creative concepts with high-performing front-end code.
+            </p>
+        </div>
+        <span class="sr-only">Open role details</span></a>
+
+        <!-- Team Member 5: Zolani Stuurman -->
+        <a href="#team-member-zolani" onclick="navigateTo('team-member-zolani'); return false;" aria-label="View Zolani Stuurman's role" class="block h-full rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanAccent">
+        <div class="bg-darkCard/80 backdrop-blur-sm border border-gray-800 rounded-2xl p-8 text-center shadow-lg hover:border-cyanAccent hover:shadow-cyanAccent/10 transition-all duration-300 flex flex-col items-center group h-full">
+            <div class="relative w-28 h-28 mb-6">
+                <div class="absolute -inset-0.5 bg-gradient-to-tr from-cyanAccent to-blue-600 rounded-full blur opacity-50 group-hover:opacity-100 transition duration-300"></div>
+                <img 
+                    src="assets/Zolani.jpeg" 
+                    alt="Zolani Stuurman - Software Engineer" 
+                    class="relative w-full h-full rounded-full object-cover border-2 border-darkBg shadow-md"
+                />
+            </div>
+            <h3 class="text-xl font-bold text-white mb-1">Zolani Stuurman</h3>
+            <p class="text-xs text-cyanAccent font-semibold uppercase tracking-widest mb-4">
+                Software Engineer
+            </p>
+            <p class="text-sm text-gray-400 leading-relaxed">
+                Zolani focuses on engineering robust backend architecture and scalable software solutions, ensuring system stability, high performance, and security across all products.
+            </p>
+        </div>
+        <span class="sr-only">Open role details</span></a>
+
+    </div>
+</section>
+
+<!-- TEAM MEMBER ROLE PAGES -->
+<section id="page-team-member-angela" class="page-section max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <button type="button" onclick="navigateTo('team')" class="mb-8 inline-flex items-center gap-2 text-cyanAccent hover:text-white"><i class="fa-solid fa-arrow-left"></i> Back to the team</button>
+    <article class="bg-darkCard border border-gray-800 rounded-2xl p-8 sm:p-12">
+        <img src="assets/Angela.jpeg" alt="Angela Diale" class="w-32 h-32 rounded-full object-cover border-2 border-cyanAccent mx-auto mb-6">
+        <p class="text-center text-xs text-cyanAccent font-semibold uppercase tracking-widest mb-2">CEO &amp; Founder • Web Developer</p>
+        <h2 class="text-center text-3xl sm:text-4xl font-bold text-white mb-6">Angela Diale</h2>
+        <p class="text-gray-300 leading-relaxed mb-8">Angela leads Diale Technologies’ strategic direction while contributing hands-on web development. She connects the company’s goals with the design and engineering work needed to deliver digital products.</p>
+        <h3 class="text-xl font-bold text-white mb-4">Role and responsibilities</h3>
+        <ul class="list-disc pl-6 space-y-3 text-gray-400">
+            <li>Sets the company’s vision, priorities, and standards for client work.</li>
+            <li>Works with clients to understand project goals and shape practical digital solutions.</li>
+            <li>Designs and develops websites, helping guide projects from concept through delivery.</li>
+            <li>Supports quality and consistency across the team’s design and engineering work.</li>
+        </ul>
+    </article>
+</section>
+
+<section id="page-team-member-dikonketso" class="page-section max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <button type="button" onclick="navigateTo('team')" class="mb-8 inline-flex items-center gap-2 text-cyanAccent hover:text-white"><i class="fa-solid fa-arrow-left"></i> Back to the team</button>
+    <article class="bg-darkCard border border-gray-800 rounded-2xl p-8 sm:p-12">
+        <img src="assets/Tshepang.jpeg" alt="Dikonketso Selowa" class="w-32 h-32 rounded-full object-cover border-2 border-cyanAccent mx-auto mb-6">
+        <p class="text-center text-xs text-cyanAccent font-semibold uppercase tracking-widest mb-2">Office Coordinator</p>
+        <h2 class="text-center text-3xl sm:text-4xl font-bold text-white mb-6">Dikonketso Selowa</h2>
+        <p class="text-gray-300 leading-relaxed mb-8">Dikonketso coordinates the day-to-day flow of office and client communications, helping the team stay organized and keeping work moving smoothly.</p>
+        <h3 class="text-xl font-bold text-white mb-4">Role and responsibilities</h3>
+        <ul class="list-disc pl-6 space-y-3 text-gray-400">
+            <li>Acts as a point of contact for internal coordination and client communications.</li>
+            <li>Organizes schedules, information, and operational follow-ups.</li>
+            <li>Tracks deliverables and helps team members stay aligned on next steps.</li>
+            <li>Supports clear, timely communication throughout client engagements.</li>
+        </ul>
+    </article>
+</section>
+
+<section id="page-team-member-pholoso" class="page-section max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <button type="button" onclick="navigateTo('team')" class="mb-8 inline-flex items-center gap-2 text-cyanAccent hover:text-white"><i class="fa-solid fa-arrow-left"></i> Back to the team</button>
+    <article class="bg-darkCard border border-gray-800 rounded-2xl p-8 sm:p-12">
+        <img src="assets/Pholoso.jpeg" alt="Pholoso Kekana" class="w-32 h-32 rounded-full object-cover border-2 border-cyanAccent mx-auto mb-6">
+        <p class="text-center text-xs text-cyanAccent font-semibold uppercase tracking-widest mb-2">Project Manager</p>
+        <h2 class="text-center text-3xl sm:text-4xl font-bold text-white mb-6">Pholoso Kekana</h2>
+        <p class="text-gray-300 leading-relaxed mb-8">Pholoso guides web development, client portal, and digital projects from their initial scope through delivery, aligning client needs with the team’s technical execution.</p>
+        <h3 class="text-xl font-bold text-white mb-4">Role and responsibilities</h3>
+        <ul class="list-disc pl-6 space-y-3 text-gray-400">
+            <li>Clarifies project scope, objectives, and expected deliverables with clients.</li>
+            <li>Coordinates people, timelines, and communication across project work.</li>
+            <li>Monitors progress, identifies blockers, and keeps stakeholders informed.</li>
+            <li>Supports a smooth handoff from planning to development and deployment.</li>
+        </ul>
+    </article>
+</section>
+
+<section id="page-team-member-lerato" class="page-section max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <button type="button" onclick="navigateTo('team')" class="mb-8 inline-flex items-center gap-2 text-cyanAccent hover:text-white"><i class="fa-solid fa-arrow-left"></i> Back to the team</button>
+    <article class="bg-darkCard border border-gray-800 rounded-2xl p-8 sm:p-12">
+        <img src="assets/Lerato.jpeg" alt="Lerato Tsotetsi" class="w-32 h-32 rounded-full object-cover border-2 border-cyanAccent mx-auto mb-6">
+        <p class="text-center text-xs text-cyanAccent font-semibold uppercase tracking-widest mb-2">Web Designer / Developer</p>
+        <h2 class="text-center text-3xl sm:text-4xl font-bold text-white mb-6">Lerato Tsotetsi</h2>
+        <p class="text-gray-300 leading-relaxed mb-8">Lerato shapes the visual and interactive experience of websites, combining user-focused design with front-end development to turn creative concepts into usable interfaces.</p>
+        <h3 class="text-xl font-bold text-white mb-4">Role and responsibilities</h3>
+        <ul class="list-disc pl-6 space-y-3 text-gray-400">
+            <li>Creates intuitive page layouts and user interface concepts.</li>
+            <li>Develops responsive front-end experiences for different screen sizes.</li>
+            <li>Bridges design intent with accessible, maintainable interface code.</li>
+            <li>Refines visual details and interactions to improve usability and consistency.</li>
+        </ul>
+    </article>
+</section>
+
+<section id="page-team-member-zolani" class="page-section max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <button type="button" onclick="navigateTo('team')" class="mb-8 inline-flex items-center gap-2 text-cyanAccent hover:text-white"><i class="fa-solid fa-arrow-left"></i> Back to the team</button>
+    <article class="bg-darkCard border border-gray-800 rounded-2xl p-8 sm:p-12">
+        <img src="assets/Zolani.jpeg" alt="Zolani Stuurman" class="w-32 h-32 rounded-full object-cover border-2 border-cyanAccent mx-auto mb-6">
+        <p class="text-center text-xs text-cyanAccent font-semibold uppercase tracking-widest mb-2">Software Engineer</p>
+        <h2 class="text-center text-3xl sm:text-4xl font-bold text-white mb-6">Zolani Stuurman</h2>
+        <p class="text-gray-300 leading-relaxed mb-8">Zolani engineers the server-side foundations behind digital products, focusing on robust backend architecture, scalability, performance, and security.</p>
+        <h3 class="text-xl font-bold text-white mb-4">Role and responsibilities</h3>
+        <ul class="list-disc pl-6 space-y-3 text-gray-400">
+            <li>Builds and maintains backend services and application logic.</li>
+            <li>Designs systems and integrations to support reliable data flow.</li>
+            <li>Improves performance and supports systems as products grow.</li>
+            <li>Applies secure engineering practices and helps maintain system stability.</li>
+        </ul>
+    </article>
+</section>
+
+     <!-- 5. CONTACT US PAGE -->
+<section id="page-contact" class="page-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="text-center max-w-3xl mx-auto mb-16">
+        <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Contact Us</h2>
+        <div class="h-1 w-16 bg-cyanAccent mx-auto mb-6"></div>
+        <p class="text-gray-400">Initiate your technological transition today. Our team is standing by to spec out your project parameters.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Info Blocks Contact -->
+        <div class="space-y-4 lg:col-span-1">
+            <div class="bg-darkCard border border-gray-800 p-6 rounded-xl flex items-center space-x-4">
+                <div class="bg-cyanAccent/10 text-cyanAccent p-4 rounded-lg text-xl flex-shrink-0">
+                    <i class="fa-solid fa-phone"></i>
+                </div>
+                <div>
+                    <p class="text-xs uppercase tracking-wider text-gray-400">Telephonic Line</p>
+                    <a href="tel:0764724601" class="text-white font-semibold hover:text-cyanAccent text-sm sm:text-base transition-colors">076 472 4601</a>
+                </div>
+            </div>
+
+            <div class="bg-darkCard border border-gray-800 p-6 rounded-xl flex items-center space-x-4">
+                <div class="bg-cyanAccent/10 text-cyanAccent p-4 rounded-lg text-xl flex-shrink-0">
+                    <i class="fa-solid fa-envelope"></i>
+                </div>
+                <div>
+                    <p class="text-xs uppercase tracking-wider text-gray-400">Electronic Mail</p>
+                    <a href="mailto:info@dialetechnologies.org" class="text-white font-semibold hover:text-cyanAccent text-sm sm:text-base break-all transition-colors">info@dialetechnologies.org</a>
+                </div>
+            </div>
+
+            <div class="bg-darkCard border border-gray-800 p-6 rounded-xl flex items-center space-x-4">
+                <div class="bg-cyanAccent/10 text-cyanAccent p-4 rounded-lg text-xl flex-shrink-0">
+                    <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div>
+                    <p class="text-xs uppercase tracking-wider text-gray-400">HQ Location</p>
+                    <p class="text-white font-semibold text-sm">Gauteng, South Africa</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side: Contact Form & Integrated Client Profile Creation -->
+        <div class="space-y-6 lg:col-span-2">
+            
+            <!-- STEP 1: CLIENT PROFILE CREATION CARD -->
+            <div id="contact-profile-card" class="bg-darkCard border border-cyanAccent/40 p-6 rounded-xl relative shadow-lg transition-all duration-300">
+                <div class="flex items-center justify-between mb-4 border-b border-gray-800 pb-3 flex-wrap gap-2">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 bg-cyanAccent/10 text-cyanAccent rounded-lg flex items-center justify-center font-bold flex-shrink-0">
+                            <i class="fa-solid fa-user-plus text-sm"></i>
+                        </div>
+                        <div>
+                            <h3 id="contact-profile-title" class="text-base font-bold text-white">1. Client Profile Authentication</h3>
+                            <p id="contact-profile-subtitle" class="text-xs text-gray-400">Create or activate a profile before transmitting requirements</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center space-x-2">
+                        <span id="contact-profile-status" class="text-xs bg-yellow-500/10 border border-yellow-500/30 text-yellow-400 px-2.5 py-1 rounded-full font-medium flex items-center gap-1">
+                            Profile Required
+                        </span>
+                        <button id="contact-logout-btn" onclick="logoutProfile()" type="button" class="hidden text-xs text-red-400 hover:text-red-300 underline font-medium transition-colors">
+                            Logout
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Form to create/switch profile -->
+                <form id="contact-profile-form" onsubmit="handleContactProfileCreate(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1">Full Name</label>
+                        <input type="text" id="contact-prof-name" required class="w-full bg-darkBg border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-cyanAccent transition" placeholder="e.g. Angela Diale">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1">Email Address</label>
+                        <input type="email" id="contact-prof-email" required class="w-full bg-darkBg border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-cyanAccent transition" placeholder="name@company.com">
+                    </div>
+                    <div class="flex items-end">
+                        <button type="submit" id="contact-prof-submit-btn" class="w-full bg-cyanAccent/10 border border-cyanAccent hover:bg-cyanAccent hover:text-darkBg text-cyanAccent font-bold py-2 px-4 rounded-lg text-sm transition duration-300 flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-id-badge"></i>
+                            <span>Save Profile & Link</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- STEP 2: LIVE CLIENT ENGAGEMENT CONTACT FORM -->
+            <div class="bg-darkCard border border-gray-800 p-8 rounded-xl">
+                <h3 class="text-lg font-bold text-white mb-6 flex items-center space-x-2">
+                    <span class="w-2 h-2 bg-cyanAccent rounded-full animate-pulse"></span>
+                    <span>2. Transmit Project Requirements</span>
+                </h3>
+
+                <form id="contact-project-form" onsubmit="handleFormSubmit(event)" class="space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Your Name</label>
+                            <input type="text" id="contact-form-name" name="name" required class="w-full bg-darkBg border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-cyanAccent transition disabled:opacity-75" placeholder="Auto-filled from profile">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Your Email Address</label>
+                            <input type="email" id="contact-form-email" name="email" required class="w-full bg-darkBg border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-cyanAccent transition disabled:opacity-75" placeholder="Auto-filled from profile">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Requested Deployment Architecture</label>
+                        <select id="contact-form-service" name="service" class="w-full bg-darkBg border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-cyanAccent transition">
+                            <option>New Website Architecture</option>
+                            <option>High Fidelity Web Design</option>
+                            <option>Advanced Web Development Pipeline</option>
+                            <option>Long-Term Web Maintenance & Optimization</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Project Scope Details</label>
+                        <textarea id="contact-form-message" name="message" rows="4" required class="w-full bg-darkBg border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-cyanAccent transition" placeholder="Outline your functional parameters..."></textarea>
+                    </div>
+                
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+                        <button type="submit" class="w-full sm:w-auto flex-1 bg-cyanAccent hover:bg-cyanHover text-darkBg font-bold py-3 px-6 rounded-lg shadow-lg shadow-cyanAccent/10 transition duration-300 flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Transmit Project Requirements</span>
+                        </button>
+
+                        <button id="global-logout-btn" onclick="logoutProfile()" type="button" class="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-4 py-3 bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/30 hover:border-red-500/50 rounded-lg font-medium text-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-red-500/40">
+                            <i class="fa-solid fa-right-from-bracket text-red-400"></i>
+                            <span>Logout</span>
+                        </button>
+                    </div>
+                    <p id="contact-form-status" role="status" aria-live="polite" class="text-sm text-gray-300"></p>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<script>
+// 1. Log Out Active Profile Session
+function logoutProfile() {
+    sessionStorage.removeItem('diale_active_profile');
+    
+    if (typeof checkActiveProfileSession === 'function') {
+        checkActiveProfileSession();
+    }
+    
+    syncContactPageProfileUI();
+    
+    // Clear project message content
+    const formMessage = document.getElementById('contact-form-message');
+    if (formMessage) formMessage.value = '';
+    
+    alert("You have been logged out of your client session.");
+}
+
+// 2. Sync Contact Page UI State with Active Profile
+function syncContactPageProfileUI() {
+    const activeProfile = JSON.parse(sessionStorage.getItem('diale_active_profile'));
+    
+    // Element References
+    const profileCard = document.getElementById('contact-profile-card');
+    const statusBadge = document.getElementById('contact-profile-status');
+    const logoutBtnInline = document.getElementById('contact-logout-btn');
+    const globalLogoutBtn = document.getElementById('global-logout-btn');
+    
+    const inputName = document.getElementById('contact-form-name');
+    const inputEmail = document.getElementById('contact-form-email');
+    const profNameInput = document.getElementById('contact-prof-name');
+    const profEmailInput = document.getElementById('contact-prof-email');
+    
+    const cardTitle = document.getElementById('contact-profile-title');
+    const cardSub = document.getElementById('contact-profile-subtitle');
+    const submitBtn = document.getElementById('contact-prof-submit-btn');
+
+    if (activeProfile) {
+        // --- LOGGED IN STATE ---
+        if (profileCard) {
+            profileCard.classList.remove('border-cyanAccent/40');
+            profileCard.classList.add('border-emerald-500/40');
+        }
+
+        if (statusBadge) {
+            statusBadge.className = "text-xs bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 px-2.5 py-1 rounded-full font-medium flex items-center gap-1";
+            statusBadge.innerHTML = `<i class="fa-solid fa-circle-check"></i> Authenticated: ${activeProfile.name}`;
+        }
+
+        if (logoutBtnInline) logoutBtnInline.classList.remove('hidden');
+        if (globalLogoutBtn) globalLogoutBtn.classList.remove('hidden');
+        
+        // Auto-fill and lock contact form input fields
+        if (inputName) {
+            inputName.value = activeProfile.name;
+            inputName.readOnly = true;
+        }
+        if (inputEmail) {
+            inputEmail.value = activeProfile.email;
+            inputEmail.readOnly = true;
+        }
+
+        // Pre-fill profile creation form
+        if (profNameInput) profNameInput.value = activeProfile.name;
+        if (profEmailInput) profEmailInput.value = activeProfile.email;
+
+        if (cardTitle) cardTitle.innerText = "Active Profile Authenticated";
+        if (cardSub) cardSub.innerText = "Session linked. Modify details below or transmit your project requirements.";
+        if (submitBtn) submitBtn.innerHTML = `<i class="fa-solid fa-arrows-rotate"></i> <span>Update Profile</span>`;
+
+    } else {
+        // --- LOGGED OUT / GUEST STATE ---
+        if (profileCard) {
+            profileCard.classList.remove('border-emerald-500/40');
+            profileCard.classList.add('border-cyanAccent/40');
+        }
+
+        if (statusBadge) {
+            statusBadge.className = "text-xs bg-yellow-500/10 border border-yellow-500/30 text-yellow-400 px-2.5 py-1 rounded-full font-medium flex items-center gap-1";
+            statusBadge.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> Profile Required`;
+        }
+
+        if (logoutBtnInline) logoutBtnInline.classList.add('hidden');
+        if (globalLogoutBtn) globalLogoutBtn.classList.add('hidden');
+        
+        // Unlock fields for manual input or clearing
+        if (inputName) {
+            inputName.value = '';
+            inputName.readOnly = false;
+        }
+        if (inputEmail) {
+            inputEmail.value = '';
+            inputEmail.readOnly = false;
+        }
+
+        if (profNameInput) profNameInput.value = '';
+        if (profEmailInput) profEmailInput.value = '';
+
+        if (cardTitle) cardTitle.innerText = "1. Client Profile Authentication";
+        if (cardSub) cardSub.innerText = "Create or activate a profile before transmitting requirements";
+        if (submitBtn) submitBtn.innerHTML = `<i class="fa-solid fa-id-badge"></i> <span>Save Profile & Link</span>`;
+    }
+}
+
+// 3. Inline Profile Creation Handler
+function handleContactProfileCreate(event) {
+    event.preventDefault();
+    const name = document.getElementById('contact-prof-name').value.trim();
+    const email = document.getElementById('contact-prof-email').value.trim().toLowerCase();
+
+    if (!name || !email) return;
+
+    let profiles = JSON.parse(localStorage.getItem('diale_client_profiles')) || [];
+    let existingIndex = profiles.findIndex(p => p.email === email);
+
+    const profileData = { name, email, company: 'Client Partner', updatedAt: new Date().toISOString() };
+
+    if (existingIndex >= 0) {
+        profiles[existingIndex] = profileData;
+    } else {
+        profiles.push(profileData);
+    }
+
+    localStorage.setItem('diale_client_profiles', JSON.stringify(profiles));
+    sessionStorage.setItem('diale_active_profile', JSON.stringify(profileData));
+
+    if (typeof checkActiveProfileSession === 'function') {
+        checkActiveProfileSession();
+    }
+    
+    syncContactPageProfileUI();
+}
+
+// Ensure UI sync runs on DOM Load
+document.addEventListener('DOMContentLoaded', syncContactPageProfileUI);
+</script>
+
+    <!-- FOOTER ARTIFACT -->
+    <footer class="bg-darkCard border-t border-gray-800 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0 text-sm text-gray-500">
+            <div class="flex items-center space-x-3">
+                <img src="assets/Diale__1_-removebg-preview.png" alt="Diale Logo Miniature" class="h-6 w-auto opacity-60">
+                <p>&copy; 2026 Diale Technologies (PTY) LTD. All Rights Reserved.</p>
+            </div>
+            <p class="italic text-gray-400">"Elevate Your Online Presence"</p>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVITY MANAGEMENT SCRIPT -->
+    <script>
+        document.addEventListener('click', event => {
+            const button = event.target.closest('button');
+            if (button) button.classList.add('click-reset');
+        });
+
+        document.addEventListener('pointerout', event => {
+            const button = event.target.closest('button.click-reset');
+            if (button && !button.contains(event.relatedTarget)) {
+                button.classList.remove('click-reset');
+            }
+        });
+
+        document.addEventListener('focusout', event => {
+            const button = event.target.closest('button.click-reset');
+            if (button) button.classList.remove('click-reset');
+        });
+
+        // Single Page Router
+        function navigateTo(pageId) {
+            // Hide all active view panels
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Activate specific selected layout panel
+            const selectedSection = document.getElementById(`page-${pageId}`);
+            if (selectedSection) {
+                selectedSection.classList.add('active');
+            }
+
+            // Sync visual header text highlights
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('text-cyanAccent', 'border-b-2', 'border-cyanAccent');
+                link.classList.add('text-gray-400');
+            });
+            const navPageId = pageId.startsWith('team-member-') ? 'team' : pageId;
+            const activeNav = document.getElementById(`nav-${navPageId}`);
+            if (activeNav) {
+                activeNav.classList.remove('text-gray-400');
+                activeNav.classList.add('text-cyanAccent', 'border-b-2', 'border-cyanAccent');
+            }
+
+            // Collapse Mobile Sidebar Dropdowns
+            document.getElementById('mobile-menu').classList.add('hidden');
+            document.getElementById('menu-icon').className = "fa-solid fa-bars text-2xl";
+
+            // Snap View Window Back to Origin Coordinate
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function requestPackageQuote(packageName) {
+            const serviceField = document.getElementById('contact-form-service');
+            const messageField = document.getElementById('contact-form-message');
+
+            if (!serviceField || !messageField) {
+                console.error('Unable to prepare the package enquiry because the contact form is unavailable.');
+                return;
+            }
+
+            let packageOption = Array.from(serviceField.options)
+                .find(option => option.value === packageName);
+            if (!packageOption) {
+                packageOption = document.createElement('option');
+                packageOption.value = packageName;
+                packageOption.textContent = packageName;
+                serviceField.add(packageOption);
+            }
+            serviceField.value = packageName;
+
+            const existingDetails = messageField.value
+                .split(/\r?\n/)
+                .filter(line => !line.startsWith('Package selected:'))
+                .join('\n')
+                .trim();
+            messageField.value = [
+                `Package selected: ${packageName}`,
+                existingDetails
+            ].filter(Boolean).join('\n\n');
+
+            navigateTo('contact');
+            messageField.focus();
+        }
+
+        // Dropdown Menu Controller
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                icon.className = "fa-solid fa-xmark text-2xl text-cyanAccent";
+            } else {
+                menu.classList.add('hidden');
+                icon.className = "fa-solid fa-bars text-2xl";
+            }
+        }
+
+        function getSelectedEstimateItems() {
+            return Array.from(document.querySelectorAll('.estimator-item:checked')).map(item => ({
+                label: item.dataset.label,
+                amount: Number(item.value),
+                billing: item.dataset.billing === 'monthly' ? 'monthly' : 'once-off'
+            }));
+        }
+
+        function calculateEstimate() {
+            const items = getSelectedEstimateItems();
+            const onceOff = items
+                .filter(item => item.billing === 'once-off')
+                .reduce((total, item) => total + item.amount, 0);
+            const monthly = items
+                .filter(item => item.billing === 'monthly')
+                .reduce((total, item) => total + item.amount, 0);
+
+            document.getElementById('estimated-total').textContent =
+                `Once-off: R${onceOff.toLocaleString('en-ZA')}`;
+            document.getElementById('estimated-monthly').textContent =
+                monthly > 0 ? `Monthly: R${monthly.toLocaleString('en-ZA')}/mo` : '';
+        }
+
+        function submitCalculatedEstimate() {
+            const items = getSelectedEstimateItems();
+            if (items.length === 0) {
+                alert('Please select at least one service module to build your estimate.');
+                return;
+            }
+
+            const onceOff = items
+                .filter(item => item.billing === 'once-off')
+                .reduce((total, item) => total + item.amount, 0);
+            const monthly = items
+                .filter(item => item.billing === 'monthly')
+                .reduce((total, item) => total + item.amount, 0);
+            const formatAmount = amount => `R${amount.toLocaleString('en-ZA')}`;
+            const estimateDetails = [
+                'Project estimate request:',
+                ...items.map(item =>
+                    `- ${item.label}: ${formatAmount(item.amount)}${item.billing === 'monthly' ? '/mo' : ''}`
+                ),
+                `Estimated once-off total: ${formatAmount(onceOff)}`,
+                ...(monthly > 0 ? [`Estimated monthly total: ${formatAmount(monthly)}/mo`] : [])
+            ].join('\n');
+
+            const messageField = document.getElementById('contact-form-message');
+            const existingMessage = messageField.value.trim();
+            messageField.value = existingMessage
+                ? `${existingMessage}\n\n${estimateDetails}`
+                : estimateDetails;
+            navigateTo('contact');
+            messageField.focus();
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const form = event.currentTarget;
+            const status = document.getElementById('contact-form-status');
+            const submitButton = form.querySelector('button[type="submit"]');
+
+            if (EMAILJS_TEMPLATE_ID === "YOUR_TEMPLATE_ID") {
+                status.textContent = "EmailJS setup is incomplete. Add your EmailJS template ID before submitting.";
+                return;
+            }
+
+            submitButton.disabled = true;
+            status.textContent = "Sending your project requirements...";
+
+            emailjs.sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, form)
+                .then(() => {
+                    status.textContent = "Your project requirements were sent successfully.";
+                    form.reset();
+                    syncContactPageProfileUI();
+                })
+                .catch(error => {
+                    console.error("EmailJS form submission failed:", error);
+                    status.textContent = "We couldn't send your message. Please try again later.";
+                })
+                .finally(() => {
+                    submitButton.disabled = false;
+                });
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script>
+        const EMAILJS_SERVICE_ID = "service_xn6plxm";
+        const EMAILJS_TEMPLATE_ID = "template_c2rf8ih";
+
+        emailjs.init({
+            publicKey: "duxUxKderrelJGRsD"
+        });
+    </script>
+</body>
+</html>

@@ -847,6 +847,8 @@
                         <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Project Scope Details</label>
                         <textarea id="contact-form-message" name="message" rows="4" required class="w-full bg-darkBg border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-cyanAccent transition" placeholder="Outline your functional parameters..."></textarea>
                     </div>
+
+                    <div id="contact-recaptcha" class="min-h-[78px]" role="group" aria-label="reCAPTCHA verification"></div>
                 
                     <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
                         <button type="submit" class="w-full sm:w-auto flex-1 bg-cyanAccent hover:bg-cyanHover text-darkBg font-bold py-3 px-6 rounded-lg shadow-lg shadow-cyanAccent/10 transition duration-300 flex items-center justify-center space-x-2">
@@ -1017,6 +1019,25 @@ document.addEventListener('DOMContentLoaded', syncContactPageProfileUI);
 
     <!-- INTERACTIVITY MANAGEMENT SCRIPT -->
     <script>
+        let contactRecaptchaWidgetId = null;
+        let contactRecaptchaApiReady = false;
+
+        function onContactRecaptchaApiLoad() {
+            contactRecaptchaApiReady = true;
+            renderContactRecaptcha();
+        }
+
+        function renderContactRecaptcha() {
+            const contactSection = document.getElementById('page-contact');
+            const container = document.getElementById('contact-recaptcha');
+            if (!contactRecaptchaApiReady || !contactSection || !contactSection.classList.contains('active') || !container) return;
+            if (contactRecaptchaWidgetId !== null) return;
+
+            contactRecaptchaWidgetId = grecaptcha.render(container, {
+                sitekey: '6LdXWzguAAAAAFP6cMkE2qVRC86GPMtERLlhDW0E'
+            });
+        }
+
         document.addEventListener('click', event => {
             const button = event.target.closest('button');
             if (button) button.classList.add('click-reset');
@@ -1046,6 +1067,7 @@ document.addEventListener('DOMContentLoaded', syncContactPageProfileUI);
             if (selectedSection) {
                 selectedSection.classList.add('active');
             }
+            if (pageId === 'contact') renderContactRecaptcha();
 
             // Sync visual header text highlights
             document.querySelectorAll('.nav-link').forEach(link => {
@@ -1179,6 +1201,16 @@ document.addEventListener('DOMContentLoaded', syncContactPageProfileUI);
                 return;
             }
 
+            if (!contactRecaptchaApiReady || contactRecaptchaWidgetId === null) {
+                status.textContent = "Security verification is loading. Please wait a moment and try again.";
+                return;
+            }
+
+            if (!grecaptcha.getResponse(contactRecaptchaWidgetId)) {
+                status.textContent = "Please complete the reCAPTCHA checkbox before submitting.";
+                return;
+            }
+
             submitButton.disabled = true;
             status.textContent = "Sending your project requirements...";
 
@@ -1193,10 +1225,14 @@ document.addEventListener('DOMContentLoaded', syncContactPageProfileUI);
                     status.textContent = "We couldn't send your message. Please try again later.";
                 })
                 .finally(() => {
+                    if (contactRecaptchaApiReady && contactRecaptchaWidgetId !== null) {
+                        grecaptcha.reset(contactRecaptchaWidgetId);
+                    }
                     submitButton.disabled = false;
                 });
         }
     </script>
+    <script src="https://www.google.com/recaptcha/api.js?onload=onContactRecaptchaApiLoad&render=explicit" async defer></script>
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <script>
         const EMAILJS_SERVICE_ID = "service_xn6plxm";
@@ -1207,4 +1243,4 @@ document.addEventListener('DOMContentLoaded', syncContactPageProfileUI);
         });
     </script>
 </body>
-</html>
+    </html>
